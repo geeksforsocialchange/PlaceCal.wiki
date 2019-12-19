@@ -1,6 +1,6 @@
 Roots can do everything and are basically our super users. We should aim for this just to be PlaceCal staff.
 
-Secretaries are a special role in the real world: the people we trust to run given neighbourhoods. They therefore can create sites etc. A secretary manages one or more neighbourhoods.
+Neighbourhood admins are our real world 'secretaries'. They manage one or more wards.
 
 Site admins control the configuration of the actual sites like `hulme.placecal.org`.
 
