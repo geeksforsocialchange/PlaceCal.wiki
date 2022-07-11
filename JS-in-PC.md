@@ -15,4 +15,12 @@ A list of the JS that is used in the PC frontend (for testing).
 
 ### Libraries installed but not used
 
+#### ansi-regex
+- introduced by commit 4d63c20
+- exists in `package.json` & `yarn.lock`
+- rg "import.*ansi-regex" - no results
+- rg "require.*ansi-regex" - no results
+- `git grep "import.*ansi-regex" $(git rev-list --all)` - no results
+- `git grep "require.*ansi-regex" $(git rev-list --all)` - no results 
+
 ### Page / Functionality
