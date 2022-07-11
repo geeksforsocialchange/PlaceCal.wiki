@@ -1,4 +1,4 @@
-A list of the JS that is used in the PC frontend (for testing).
+A list of the JS that is used in the PC frontend.
 
 ## platform Libraries
 
@@ -100,7 +100,7 @@ looks like it was/is being used in `app/assets/builds/admin.js` like this.
 
 ## Functionality
 
-### Frontend
+### Public Facing
 
 #### Pagination
 
@@ -161,4 +161,4 @@ app/views/news/show.html.erb:7:9:
 
 Move filter toggle js into paginator
 
-## Backend
+## Admin Facing
