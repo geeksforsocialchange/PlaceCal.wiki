@@ -12,3 +12,7 @@ A list of the JS that is used in the PC frontend (for testing).
 - cocoon - nested forms
 - pagination (?)
 - maps on public site.
+
+### Libraries installed but not used
+
+### Page / Functionality
