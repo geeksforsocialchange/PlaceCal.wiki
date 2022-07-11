@@ -1,12 +1,12 @@
 A list of the JS that is used in the PC frontend (for testing).
 
-### platform Libraries
+## platform Libraries
 
 - jQuery
 - Hotwire/Turbolinks
 - vueJS
 
-### components that are our code
+## components that are our code
 
 - Datatables (renders tables on admin pages)
 - Select2 - input box for choosing partners, tags, etc on admin pages
@@ -15,9 +15,9 @@ A list of the JS that is used in the PC frontend (for testing).
 - pagination (?)
 - maps on public site.
 
-### Libraries installed but not used
+## Libraries installed but not used
 
-#### ansi-regex
+### ansi-regex
 
 - introduced by commit 4d63c20
 - exists in `package.json` & `yarn.lock`
@@ -26,7 +26,7 @@ A list of the JS that is used in the PC frontend (for testing).
 - `git grep "import.*ansi-regex" $(git rev-list --all)` - no results
 - `git grep "require.*ansi-regex" $(git rev-list --all)` - no results
 
-#### async
+### async
 
 - introduced by commit eb09b2f0
 - a very common word so less confident about this
@@ -36,7 +36,7 @@ A list of the JS that is used in the PC frontend (for testing).
 - `git grep "import.*async" $(git rev-list --all)` - no results
 - `git grep "require.*async" $(git rev-list --all)` - no results
 
-#### `"cocoon": "^0.1.1"`
+### `"cocoon": "^0.1.1"`
 
 - introduced by commit 990abe27
 - was this added by mistake? Perhaps someone meant to add `@nathanvda/cocoon`.
@@ -47,7 +47,7 @@ A list of the JS that is used in the PC frontend (for testing).
 - `git grep "import.*^(@nathanvda/)cocoon" $(git rev-list --all)` - no results
 - `git grep "require.*^(@nathanvda/)cocoon" $(git rev-list --all)` - no results
 
-#### esbuild-rails
+### esbuild-rails
 
 - introduced by commit 810e5b10
 - would be called as a plugin in `esbuild.config.js`
@@ -57,7 +57,7 @@ A list of the JS that is used in the PC frontend (for testing).
 - `git grep "import.\*esbuild-rails" $(git rev-list --all)` - no results
 - `git grep "require.*esbuild-rails" $(git rev-list --all)` - no results
 
-#### minimist
+### minimist
 
 - introduced by commit 4d63c20
 - exists in `package.json` & `yarn.lock`
@@ -66,14 +66,14 @@ A list of the JS that is used in the PC frontend (for testing).
 - `git grep "import.\*minimist" $(git rev-list --all)` - no results
 - `git grep "require.*minimist" $(git rev-list --all)` - no results
 
-#### rocket chat
+### rocket chat
 
 - exists in `./app/views/layouts/_rocket_chat.html.erb`
 - was last referenced in `app/views/layouts/application.html.erb` in commit 251bd2f
 
-### Libraries we _might_ be using
+## Libraries we _might_ be using
 
-#### `"popper.js": "1.16.1"`
+### `"popper.js": "1.16.1"`
 
 - introduced by commit 810e5b10
 - exists in `package.json` & `yarn.lock` & `Gemfile.lock` as `popper_js (1.16.0)`
@@ -98,4 +98,29 @@ looks like it was/is being used in `app/assets/builds/admin.js` like this.
     "../../node_modules/popper.js/dist/umd/popper.js"(exports, module) {
 ```
 
-### Page / Functionality
+## Functionality
+
+### Frontend
+
+#### Pagination
+
+##### Purpose
+
+It allows you to change the events listed by date.
+
+##### JS Functionality
+
+see `app/javascript/src/components/paginator.js`
+
+A page is loaded with 7 days worth of buttons + a back and forward button. This is the amount needed to fill the screen at the parents largest possible width.
+
+When loaded a javascript function runs to see if there is enough space to display all buttons, if not it hides some of them. This also trickers when resizing the window.
+
+##### Apears
+
+Places where events are listed.
+
+https://hulme.placecal.org/events/
+https://hulme.placecal.org/partners/ibrahim-maine-centre
+
+## Backend
