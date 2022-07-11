@@ -66,6 +66,11 @@ A list of the JS that is used in the PC frontend (for testing).
 - `git grep "import.\*minimist" $(git rev-list --all)` - no results
 - `git grep "require.*minimist" $(git rev-list --all)` - no results
 
+#### rocket chat
+
+- exists in `./app/views/layouts/_rocket_chat.html.erb`
+- was last referenced in `app/views/layouts/application.html.erb` in commit 251bd2f
+
 ### Libraries we _might_ be using
 
 #### `"popper.js": "1.16.1"`
