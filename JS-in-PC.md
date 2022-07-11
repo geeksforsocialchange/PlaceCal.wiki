@@ -106,7 +106,10 @@ looks like it was/is being used in `app/assets/builds/admin.js` like this.
 
 ##### Purpose
 
-It allows you to change the events listed by date.
+- allows you to change the events listed by date.
+- allows you to switch between day or week view per page.
+- allows you to sort by date or name.
+- provides options for repetitive events.
 
 ##### JS Functionality
 
@@ -116,11 +119,46 @@ A page is loaded with 7 days worth of buttons + a back and forward button. This 
 
 When loaded a javascript function runs to see if there is enough space to display all buttons, if not it hides some of them. This also trickers when resizing the window.
 
-##### Apears
+##### Appears
 
 Places where events are listed.
 
 https://hulme.placecal.org/events/
 https://hulme.placecal.org/partners/ibrahim-maine-centre
+
+It is rendered from the `event_list` component view.
+
+##### Action to take
+
+???
+
+#### Breadcrumbs
+
+##### Purpose
+
+To provide context for the current page in relation to site structure.
+
+##### JS Functionality
+
+see `./app/javascript/src/components/breadcrumb.js`
+
+For some reason this toggles the visibility of filter options that are rendered by the paginator component.
+
+##### Apears
+
+Several different pages. It is rendered by the following views.
+
+```
+app/components/paginator/_paginator.html.erb:4:11:
+app/views/partners/places_index.html.erb:5:7:
+app/views/partners/index.html.erb:5:7:
+app/views/partners/show.html.erb:12:9:
+app/views/collections/show.html.erb:12:7:
+app/views/news/show.html.erb:7:9:
+```
+
+##### Action to take
+
+Move filter toggle js into paginator
 
 ## Backend
