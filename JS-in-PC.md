@@ -55,6 +55,42 @@ A list of the JS that is used in the PC frontend (for testing).
 - `rg "import.\*esbuild-rails"` - no results
 - `rg "require.\*esbuild-rails"` - no results
 - `git grep "import.\*esbuild-rails" $(git rev-list --all)` - no results
-- `git grep "require.*^(@nathanvda/)cocoon" $(git rev-list --all)` - no results
+- `git grep "require.*esbuild-rails" $(git rev-list --all)` - no results
+
+#### minimist
+
+- introduced by commit 4d63c20
+- exists in `package.json` & `yarn.lock`
+- `rg "import.\*minimist"` - no results
+- `rg "require.\*minimist"` - no results
+- `git grep "import.\*minimist" $(git rev-list --all)` - no results
+- `git grep "require.*minimist" $(git rev-list --all)` - no results
+
+### Libraries we _might_ be using
+
+#### `"popper.js": "1.16.1"`
+
+- introduced by commit 810e5b10
+- exists in `package.json` & `yarn.lock` & `Gemfile.lock` as `popper_js (1.16.0)`
+- `popper_js (>= 1.14.3, < 2)` appears in `Gemfile.lock` and looks to be a dependency of `bootstrap (4.4.1)`
+- `rg "import.\*popper"` - no results
+- `rg "require.\*popper"` - no results
+- `git grep "import.\*popper" $(git rev-list --all)` - no results
+- `git grep "require.*popper" $(git rev-list --all)`
+
+```
+967a932a4cd1000b994bb5b62debc65e83d127ed:app/javascript/packs/admin.js:require("popper")
+666bfffa2425839aaa4a40855fd73ea0cfa6e8aa:app/javascript/packs/admin.js:require("popper")
+33a025ab78ee61771a46f30ad59a3611e16b46e7:app/assets/javascripts/admin.js://= require popper
+9032b95fe8c9c7e5c2ffa801832ebd22ee2a7ece:app/assets/javascripts/admin.js://= require popper
+```
+
+looks like it was/is being used in `app/assets/builds/admin.js` like this.
+
+```
+  // ../../node_modules/popper.js/dist/umd/popper.js
+  var require_popper = __commonJS({
+    "../../node_modules/popper.js/dist/umd/popper.js"(exports, module) {
+```
 
 ### Page / Functionality
