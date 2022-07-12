@@ -197,4 +197,6 @@ Remove JS from `_map` view.
 To move to stimulus pass mapData as value onto the dom element using the appropriate `data-[controller]-[varName]-value` attribute.
 Allow the controller life-cycle method to cause a render rather than adding an event listener at load.
 
+A `app/javascript/src/behaviors/behaviors.map.js` file exists which is entirely commented out, it looks like it used to load a google map inbed. Remove this file.
+
 ## Admin Facing
