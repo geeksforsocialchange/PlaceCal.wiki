@@ -84,7 +84,8 @@ app/javascript/admin.js
 app/javascript/src/ward-picker.js
 ```
 
-- Looks like it was removed from `app/views/admin/neighbourhoods/_form.html.erb` in commit 6437d85
+- Looks like it was removed from `app/views/admin/neighbourhoods/new.html.erb` and `app/views/admin/neighbourhoods/edit.html.erb` in commit 0bb508c
+- which should mean `app/inputs/vue_string_input.rb` is also no longer in use.
 
 ## Libraries we _might_ be using
 
