@@ -93,7 +93,7 @@ app/javascript/src/ward-picker.js
 
 ### `app/javascript/src/calendar-form.js`
 
-- `app/javascript/admin.js:22` imports `./src/calendar-form.js`
+- `app/javascript/admin.js:21` imports `./src/calendar-form.js`
 - `./src/calendar-form.js` adds an event listener for `turbo:load` but the body of the callback has been commented out.
 - It would have attached a vue app to a dom element with an id of `js-calendar-form`
 - a dom element with that id exists in `app/views/admin/calendars/_form.html.erb` it is probably a good idea to remove the id in case it causes conflict in the future.
