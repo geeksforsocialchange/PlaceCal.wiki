@@ -73,7 +73,7 @@ A list of the JS that is used in the PC frontend.
 
 ## Code we have wrote but not used
 
-### `./app/javascript/src/ward-picker.js`
+### `app/javascript/src/ward-picker.js`
 
 - `app/javascript/admin.js:22` imports `./src/ward-picker.js`
 - `./src/ward-picker.js` attaches a vue app to a dom element with an id of `js-ward-picker`
