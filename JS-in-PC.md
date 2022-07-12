@@ -253,6 +253,24 @@ Rewrite as a stimulus controller...
 
 As this is common functionality with the breadcrumbs js code it might make sense to make a generic class toggling controller that serves both use cases.
 
+### Reveal
+
+#### Purpose
+
+???
+
+#### JS Functionality
+
+???
+
+#### Appears
+
+???
+
+#### Action to take
+
+???
+
 ## Admin Facing
 
 ### Opening Times
