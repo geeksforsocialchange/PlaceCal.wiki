@@ -130,7 +130,8 @@ It is rendered from the `event_list` component view.
 
 ##### Action to take
 
-???
+Turn into stimulus controller to avoid eventlisteners, potentially remove jquery in favor of vanilla JS
+potentially move the filter markup into it's own view.
 
 #### Breadcrumbs
 
@@ -159,7 +160,7 @@ app/views/news/show.html.erb:7:9:
 
 ##### Action to take
 
-Move filter toggle js into paginator
+Move filter toggle js into own stimulus controller
 
 #### map / leaflet
 
