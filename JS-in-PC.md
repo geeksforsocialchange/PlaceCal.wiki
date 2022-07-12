@@ -71,6 +71,19 @@ A list of the JS that is used in the PC frontend.
 - exists in `./app/views/layouts/_rocket_chat.html.erb`
 - was last referenced in `app/views/layouts/application.html.erb` in commit 251bd2f
 
+## Code we have wrote but not used
+
+### `./app/javascript/src/ward-picker.js`
+
+- `app/javascript/admin.js:22` imports `./src/ward-picker.js`
+- `./src/ward-picker.js` attaches a view app to a dom element with an id of `js-ward-picker`
+- `rg -l ward-picker`
+
+```
+app/javascript/admin.js
+app/javascript/src/ward-picker.js
+```
+
 ## Libraries we _might_ be using
 
 ### `"popper.js": "1.16.1"`
