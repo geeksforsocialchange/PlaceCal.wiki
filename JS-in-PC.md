@@ -76,7 +76,7 @@ A list of the JS that is used in the PC frontend.
 ### `./app/javascript/src/ward-picker.js`
 
 - `app/javascript/admin.js:22` imports `./src/ward-picker.js`
-- `./src/ward-picker.js` attaches a view app to a dom element with an id of `js-ward-picker`
+- `./src/ward-picker.js` attaches a vue app to a dom element with an id of `js-ward-picker`
 - `rg -l ward-picker` only provides the following files.
 
 ```
@@ -90,6 +90,13 @@ app/javascript/src/ward-picker.js
 ### `app/javascript/src/behaviors/behaviors.map.js`
 
 - this is a commented out file
+
+### `app/javascript/src/calendar-form.js`
+
+- `app/javascript/admin.js:22` imports `./src/calendar-form.js`
+- `./src/calendar-form.js` adds an event listener for `turbo:load` but the body of the callback has been commented out.
+- It would have attached a vue app to a dom element with an id of `js-calendar-form`
+- a dom element with that id exists in `app/views/admin/calendars/_form.html.erb` it is probably a good idea to remove the id in case it causes conflict in the future.
 
 ## Libraries we _might_ be using
 
