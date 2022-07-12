@@ -257,19 +257,38 @@ As this is common functionality with the breadcrumbs js code it might make sense
 
 #### Purpose
 
-???
+Allows a user to expand or contract a section of content.
 
 #### JS Functionality
 
-???
+For each element with a class of `js-reveal` the following functionality is added.
+
+- when a button is clicked it toggles an `is-hidden` class.
+- the buttons content is changed between 'Open to read more' or 'Close'.
+
+- `javascript/src/reveal.js`
+- `views/pages/community_groups.html.erb`
+- `components/audience_intro/_audience_intro.html.erb`
+- `views/pages/our_story.html.erb`
+
+The JS code is also replicated in a script tag in `views/pages/_reveal.html.erb`
 
 #### Appears
 
-???
+At the pages for these views.
+
+- `views/pages/community_groups.html.erb`
+- `views/pages/our_story.html.erb`
 
 #### Action to take
 
-???
+Move to stimulus, not sure if it will be possible to use the same toggle controller as suggested above for toggling.
+
+- Possible that a new controller is created that only swaps the button content and then both controllers run at the same time.
+- Possible to rely on the css state, pseudo elements , and content rules to inject the correct content but that could be a bit opaque for the next person interacting with the code.
+- In a similar style the button could contain two span elements that are `display: none;` depending on the context of the `is-hidden` class. This at least follows the same principle rest of the functionality.
+
+The JS in the view should be removed.
 
 ## Admin Facing
 
