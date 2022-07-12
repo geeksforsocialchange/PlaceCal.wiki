@@ -77,12 +77,14 @@ A list of the JS that is used in the PC frontend.
 
 - `app/javascript/admin.js:22` imports `./src/ward-picker.js`
 - `./src/ward-picker.js` attaches a view app to a dom element with an id of `js-ward-picker`
-- `rg -l ward-picker`
+- `rg -l ward-picker` only provides the following files.
 
 ```
 app/javascript/admin.js
 app/javascript/src/ward-picker.js
 ```
+
+- Looks like it was removed from `app/views/admin/neighbourhoods/_form.html.erb` in commit 6437d85
 
 ## Libraries we _might_ be using
 
