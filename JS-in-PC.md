@@ -87,6 +87,10 @@ app/javascript/src/ward-picker.js
 - Looks like it was removed from `app/views/admin/neighbourhoods/new.html.erb` and `app/views/admin/neighbourhoods/edit.html.erb` in commit 0bb508c
 - which should mean `app/inputs/vue_string_input.rb` is also no longer in use.
 
+### `app/javascript/src/behaviors/behaviors.map.js`
+
+- this is a commented out file
+
 ## Libraries we _might_ be using
 
 ### `"popper.js": "1.16.1"`
@@ -215,8 +219,6 @@ Remove JS from `_map` view.
 
 To move to stimulus pass mapData as value onto the dom element using the appropriate `data-[controller]-[varName]-value` attribute.
 Allow the controller life-cycle method to cause a render rather than adding an event listener at load.
-
-A `app/javascript/src/behaviors/behaviors.map.js` file exists which is entirely commented out, it looks like it used to load a google map embed. Remove this file.
 
 ### Navigation
 
