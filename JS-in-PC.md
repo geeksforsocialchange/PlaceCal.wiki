@@ -229,3 +229,64 @@ Rewrite as a stimulus controller...
 As this is common functionality with the breadcrumbs js code it might make sense to make a generic class toggling controller that serves both use cases.
 
 ## Admin Facing
+
+### Opening Times
+
+#### Purpose
+
+UI to allow the definition of a set of opening hours.
+
+Display opening hours in human readable form.
+
+#### JS Functionality
+
+There's a reasonable amount going on here.
+
+See `app/javascript/src/opening-times.js` and `app/views/admin/partners/_form.html.erb`
+
+Data is formatted with https://schema.org/OpeningHoursSpecification , See an example below
+
+```
+[
+  {
+    "@type": "OpeningHoursSpecification",
+    "closes": "20:00:00",
+    "dayOfWeek": "http://schema.org/Tuesday",
+    "opens": "19:00:00"
+  },
+  {
+    "@type": "OpeningHoursSpecification",
+    "closes": "20:00:00",
+    "dayOfWeek": "http://schema.org/Thursday",
+    "opens": "19:00:00"
+  }
+]
+```
+
+When the view is built it creates a div with the above data stored with a data attribute. This is read and passed into a small Vue app to render the list of "added-days" which are human readable opening time. The view also places the same data into a hidden textarea. When a new opening time is added or one is removed this textarea is updated and the list of opening times on the page is re-rendered.
+
+The data is submitted back to rails via the text area when the whole page form is submitted.
+
+There are also several helper functions for converting the schema formatted data to something that can be displayed in the opening times "added-days" list.
+And for reversing this process to add a new entry to the schema data.
+
+For inputting the times the [Vue2 Timepicker](https://github.com/phoenixwong/vue2-timepicker#readme) is used. Once for opening, once for closing.
+
+#### Appears
+
+Rendered by the following views
+
+`app/views/admin/partners/edit.html.erb`
+`app/views/admin/partners/new.html.erb`
+
+#### Action to take
+
+This is probably at least two stimulus controllers.
+
+- Time picker - Investigate if something similar exists allready.
+- Rendering the list of added days based on data attribute
+- something to update the data, push it into the textarea and tricker a re-render.
+
+The last two are closely linked because removing and opening time is done in the display list.
+
+Potential to change the UI for something else so long as the data ends up in the textarea.
