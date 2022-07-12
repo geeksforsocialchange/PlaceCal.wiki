@@ -286,7 +286,7 @@ Move to stimulus, not sure if it will be possible to use the same toggle control
 
 - Possible that a new controller is created that only swaps the button content and then both controllers run at the same time.
 - Possible to rely on the css state, pseudo elements , and content rules to inject the correct content but that could be a bit opaque for the next person interacting with the code.
-- In a similar style the button could contain two span elements that are `display: none;` depending on the context of the `is-hidden` class. This at least follows the same principle rest of the functionality.
+- In a similar style the button could contain two span elements that are `display: none;` depending on the context of the `is-hidden` class. This at least follows the same principle used on the other elements.
 
 The JS in the view should be removed.
 
