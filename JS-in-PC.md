@@ -161,6 +161,8 @@ Turn into stimulus controller to avoid eventlisteners, potentially remove jquery
 
 Potentially move the filter markup into it's own view.
 
+The JS functionality could also be removed in favour of scrolling with CSS.
+
 ### Breadcrumbs
 
 #### Purpose
