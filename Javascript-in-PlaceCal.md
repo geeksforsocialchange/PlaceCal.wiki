@@ -365,7 +365,23 @@ Potential to change the UI for something else so long as the data ends up in the
 
 #### JS Functionality
 
-tk
+`require("select2")(window, $)` make available to jquery.
+
+This is initiated on lots of different `behaviors` files. There's a pattern that looks like this.
+
+```js
+// Attach select2 to the current select2 nodes
+$(".select2").each(function() {
+	multiple = $(this).hasClass("multi-select");
+	$(this).select2({ multiple: multiple });
+});
+
+// Attach select2 to all future select2 nodes
+$(".sites_neighbourhoods").bind("cocoon:after-insert", function(_, element) {
+	multiple = $(".select2", element).hasClass("multi-select");
+	$(".select2", element).select2({ multiple: multiple });
+});
+```
 
 #### Appears
 
@@ -415,18 +431,7 @@ app/javascript/src/behaviors/behaviors.place.js // I think this is now partners?
 
 #### Action to take
 
-There are probably a few options, some I haven't thought of.
-
-1. Continue to use select2 in all the places it is being used but use stimulus instead of the behaviours system to load it.
-2. Make our own version just stimulus to reduce external dependencies. This would take longer.
-3. Fall back to something native to the browser.
-4. A mixture - when adding tags to a partner there are only 4 options. We could use checkboxes here and select2 when really needed.
-
-Examples of similar solutions.
-
-- [gov option select with filter](https://finder-frontend.herokuapp.com/component-guide/option-select/with_filter)
-- [gov proposal for a multi-select ui](https://github.com/alphagov/govuk-design-system-backlog/issues/238)
-- [react multi-select](https://www.npmjs.com/package/react-multi-select-component)
+We want to keep select2 but we want to initiate it with stimulus.
 
 ### NAME
 
