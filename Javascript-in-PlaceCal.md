@@ -354,3 +354,127 @@ This is probably at least two stimulus controllers.
 The last two are closely linked because removing and opening time is done in the display list.
 
 Potential to change the UI for something else so long as the data ends up in the textarea.
+
+### Select2
+
+#### Purpose
+
+tk
+
+#### JS Functionality
+
+tk
+
+#### Appears
+
+##### In use
+
+`rg -l select2` I moved things around a bit to show relationships
+
+```
+app/assets/stylesheets/admin.scss
+app/javascript/admin.js
+
+app/javascript/src/behaviors/behaviors.neighbourhood.js
+app/views/admin/neighbourhoods/_form.html.erb
+
+app/javascript/src/behaviors/behaviors.collection.js
+app/views/admin/collections/_form.html.erb
+
+app/javascript/src/behaviors/behaviors.article.js
+app/views/admin/articles/_form.html.erb
+
+app/javascript/src/behaviors/behaviors.user.js
+app/views/admin/users/_form.html.erb
+
+app/javascript/src/behaviors/behaviors.calendar.js
+app/views/admin/calendars/_form.html.erb
+
+
+app/javascript/src/behaviors/behaviors.partner.js
+app/views/admin/partners/_form.html.erb
+app/views/admin/partners/_service_area_fields.html.erb
+
+app/javascript/src/behaviors/behaviors.site.js
+app/views/admin/sites/_sites_neighbourhood_fields.html.erb
+app/views/admin/sites/_form.html.erb
+
+
+app/javascript/src/behaviors/behaviors.tag.js
+app/javascript/src/behaviors/behaviors.place.js
+```
+
+`rg data-behavior` which JS files do these call?
+
+```
+app/components/admin_new/_admin_new.html.erb
+4:  <div class="behavior-trigger" data-behavior="<%= properties[:model] %>.form"></div>
+
+app/components/admin_edit/_admin_edit.html.erb
+6:  <div class="behavior-trigger" data-behavior="<%= properties[:model] %>.form"></div>
+
+app/views/admin/partners/_form.html.erb
+2:  <div class="behavior-trigger" data-behavior="<%= model.to_s.downcase %>.form"></div>
+```
+
+`rg "render_compon.*admin_[ne]"` this shows the various behaviors that will result from the above.
+
+```
+app/views/admin/calendars/edit.html.erb
+5:<%= render_component "admin_edit", model: :calendar, title: @calendar.name %>
+
+app/views/admin/collections/edit.html.erb
+1:<%= render_component "admin_edit", model: :collection, title: @collection.name %>
+
+app/views/admin/calendars/new.html.erb
+3:<%= render_component "admin_new", model: :calendar %>
+
+app/views/admin/collections/new.html.erb
+1:<%= render_component "admin_new", model: :collection %>
+
+app/views/admin/supporters/edit.html.erb
+1:<%= render_component "admin_edit", model: :supporter, title: @supporter.name %>
+
+app/views/admin/neighbourhoods/new.html.erb
+7:<%= render_component "admin_new", model: :neighbourhood %>
+
+app/views/admin/sites/edit.html.erb
+1:<%= render_component "admin_edit", model: :site, title: @site.name %>
+
+app/views/admin/sites/new.html.erb
+3:<%= render_component "admin_new", model: :site %>
+
+app/views/admin/articles/edit.html.erb
+3:<%= render_component "admin_edit", model: :article, title: @article.title %>
+
+app/views/admin/articles/new.html.erb
+3:<%= render_component "admin_new", model: :article %>
+
+app/views/admin/neighbourhoods/edit.html.erb
+5:<%= render_component "admin_edit",
+
+app/views/admin/supporters/new.html.erb
+1:<%= render_component "admin_new", model: :supporter %>
+```
+
+#### Action to take
+
+tk
+
+### NAME
+
+#### Purpose
+
+tk
+
+#### JS Functionality
+
+tk
+
+#### Appears
+
+tk
+
+#### Action to take
+
+tk
