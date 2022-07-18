@@ -98,6 +98,11 @@ app/javascript/src/ward-picker.js
 - It would have attached a vue app to a dom element with an id of `js-calendar-form`
 - a dom element with that id exists in `app/views/admin/calendars/_form.html.erb` it is probably a good idea to remove the id in case it causes conflict in the future.
 
+### `app/javascript/src/behaviors/behaviors.place.js`
+
+- The places url points to the partners controller and no longer loads
+- There is a `behaviors.partners.js` with the same code and more that does get loaded. I assume this has replaced it.
+
 ## Libraries we _might_ be using
 
 ### `"popper.js": "1.16.1"`
