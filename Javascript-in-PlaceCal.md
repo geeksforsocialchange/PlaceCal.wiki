@@ -367,9 +367,7 @@ tk
 
 #### Appears
 
-##### In use
-
-`rg -l select2` I moved things around a bit to show relationships
+Files which make use of select2
 
 ```
 app/assets/stylesheets/admin.scss
@@ -407,7 +405,7 @@ app/javascript/src/behaviors/behaviors.tag.js
 app/views/admin/tags/_form.html.erb
 ```
 
-Do these get called?
+Does this get called?
 
 ```
 app/javascript/src/behaviors/behaviors.place.js // I think this is now partners????
