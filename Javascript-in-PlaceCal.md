@@ -71,6 +71,13 @@ A list of the JS that is used in the PC frontend.
 - exists in `./app/views/layouts/_rocket_chat.html.erb`
 - was last referenced in `app/views/layouts/application.html.erb` in commit 251bd2f
 
+### google maps
+
+Loading external js via script tags in
+
+- `app/views/admin/partners/_form.html.erb`
+- also in the `head` tag
+
 ## Code we have wrote but not used
 
 ### `app/javascript/src/ward-picker.js`
@@ -438,15 +445,13 @@ app/javascript/src/behaviors/behaviors.place.js // I think this is now partners?
 
 We want to keep select2 but we want to initiate it with stimulus.
 
-### NAME
+### Behaviors Dir
 
 #### Purpose
 
-tk
+It runs the correct JS on the correct page while allowing all the JS to be bundled into a single file.
 
 #### JS Functionality
-
-tk
 
 #### Appears
 
